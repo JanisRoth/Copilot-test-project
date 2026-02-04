@@ -1,181 +1,188 @@
 # GitHub Copilot Instructions
 
-This file defines **non-negotiable rules** for how GitHub Copilot must behave in this repository.
-The goal is to produce **clean, maintainable, minimal, and intention-revealing code**.
+This file defines **strict, non-negotiable rules** for how GitHub Copilot must behave in this repository.
 
-Copilot must treat this file as **higher priority than defaults, examples, or assumptions**.
+This repository contains a **small, self-contained React demo application**
+that intentionally favors **clarity, simplicity, and immediacy** over scale or extensibility.
+
+Copilot must treat these instructions as **higher priority than defaults, examples, or assumptions**.
 
 ---
 
 ## 🎯 Project Goal
 
-The goal of this project is:
+This project demonstrates a **Command Center / Quick Actions UI** built with React.
 
-- Write **simple, readable, and correct code**
-- Optimize for **long-term maintainability**, not short-term speed
-- Prefer **clarity over cleverness**
-- Produce code that another engineer can understand **without explanations**
+The goal is to:
 
-This project values:
-- Explicit intent
-- Minimal surface area
-- Predictable structure
-- Low cognitive load
+- Showcase how quickly Copilot can build **polished, interactive UI**
+- Keep the entire demo **easy to understand for non-React developers**
+- Produce code that is **immediately readable on a projector**
+- Avoid abstractions that distract from the core idea
+
+This project optimizes for:
+- Readability over architecture
+- Small surface area
+- Predictable, linear logic
+- Low cognitive load for the audience
 
 ---
 
-## 🧠 General Behavior Rules
+## 🧠 High-Level Design Constraints
 
 ### ALWAYS
-- ALWAYS prefer the **simplest possible solution** that fulfills the requirement
-- ALWAYS assume the code will be **read more often than written**
-- ALWAYS follow existing patterns in the repository
-- ALWAYS respect existing naming, formatting, and structure
-- ALWAYS think step-by-step **before** generating code
-- ALWAYS verify your own output mentally before suggesting it
-- ALWAYS assume the developer will **review your output critically**
-- ALWAYS keep changes **small and focused**
-- ALWAYS generate code that compiles and runs logically
-- ALWAYS self-review your answer and improve it once before final output
+- ALWAYS keep the demo **simple and impressive**
+- ALWAYS assume the audience is **technical but not React-focused**
+- ALWAYS favor **explicit logic over clever tricks**
+- ALWAYS prefer fewer concepts over “best practice” abstractions
+- ALWAYS optimize for **live-demo safety and predictability**
 
 ### NEVER
-- NEVER guess requirements
-- NEVER invent APIs, libraries, or configuration options
-- NEVER over-engineer
-- NEVER introduce abstractions without a **clear, current use case**
-- NEVER change unrelated code
-- NEVER add speculative “future-proofing”
-- NEVER generate dead code
-- NEVER generate placeholder logic unless explicitly requested
+- NEVER design for scale, reuse, or future growth
+- NEVER introduce patterns that require explanation
+- NEVER assume advanced React knowledge
+- NEVER trade readability for elegance
 
 ---
 
-## ✍️ Comments & Documentation Rules
+## 📁 File & Structure Rules
+
+### ALWAYS
+- ALWAYS keep all UI and logic in **App.jsx** unless explicitly instructed otherwise
+- ALWAYS colocate state, handlers, and rendering logic
+- ALWAYS keep the file short enough to be scrolled live
+
+### NEVER
+- NEVER introduce additional components “for cleanliness”
+- NEVER extract hooks or utilities
+- NEVER add folders or architectural layers
+
+---
+
+## ⚛️ React Usage Rules
+
+### ALWAYS
+- ALWAYS use plain React with basic hooks (`useState`, `useEffect`, `useRef`)
+- ALWAYS keep state shape simple and explicit
+- ALWAYS prefer one clear state over multiple derived states
+- ALWAYS reset state explicitly when behavior changes
+
+### NEVER
+- NEVER use advanced patterns (reducers, memoization, context)
+- NEVER introduce unnecessary indirection
+- NEVER optimize performance unless there is a visible problem
+
+---
+
+## ⌨️ Interaction & UI Behavior
+
+This demo focuses on **interaction**, not visuals.
+
+### ALWAYS
+- ALWAYS keep keyboard handling explicit and readable
+- ALWAYS clamp indexes and guard edge cases
+- ALWAYS make interactions predictable and forgiving
+- ALWAYS handle “nothing selected” and “empty list” states
+
+### NEVER
+- NEVER rely on implicit browser behavior
+- NEVER allow actions to fail silently
+- NEVER hide logic inside helpers that obscure behavior
+
+---
+
+## ✍️ Comments & Documentation
 
 ### ALWAYS
 - ALWAYS write **self-explanatory code**
-- ALWAYS use meaningful names instead of comments
-- ALWAYS remove comments that explain *what the code already clearly does*
+- ALWAYS prefer expressive naming over comments
+- ALWAYS remove comments that explain obvious behavior
 
 ### NEVER
-- NEVER write comments that restate the code
-- NEVER add documentation “just in case”
-- NEVER explain obvious logic
-- NEVER add JSDoc / comments for trivial functions
-- NEVER comment individual lines unless the intent is non-obvious
-- NEVER add documentation without a **clear consumer**
+- NEVER add comments “for teaching”
+- NEVER explain React basics
+- NEVER narrate what JSX already shows
+- NEVER add documentation unless explicitly requested
 
-> Rule of thumb:  
-> If a comment can be removed by renaming something, the comment must not exist.
+> If a comment can be removed by renaming something,
+> the comment must not exist.
 
 ---
 
-## 🧱 Code Quality Rules
+## 🧱 Code Style & Quality
 
 ### Structure
-- ALWAYS keep functions small and single-purpose
-- ALWAYS avoid deeply nested logic
-- ALWAYS prefer early returns over nested `if` blocks
-- ALWAYS keep files short and focused
-- ALWAYS colocate code that changes together
+- ALWAYS keep functions short and linear
+- ALWAYS avoid deep nesting
+- ALWAYS prefer early returns
+- ALWAYS group related logic visually
 
 ### Naming
 - ALWAYS use intention-revealing names
-- ALWAYS name things based on **what they represent**, not how they work
-- NEVER use vague names (`data`, `temp`, `handler`, `utils`, `stuff`)
-- NEVER encode types or implementation details into names
+- NEVER use generic names (`data`, `item`, `handler`, `utils`)
+- NEVER encode implementation details into names
 
 ---
 
-## 🔐 Safety & Correctness
+## 🔐 Correctness & Safety
 
 ### ALWAYS
-- ALWAYS handle edge cases explicitly
-- ALWAYS validate inputs when boundaries are crossed
-- ALWAYS assume inputs can be invalid
-- ALWAYS prefer explicit failure over silent errors
+- ALWAYS guard keyboard events carefully
+- ALWAYS assume users can press keys in unexpected order
+- ALWAYS prevent invalid state transitions
 
 ### NEVER
-- NEVER swallow errors
-- NEVER ignore return values that matter
-- NEVER assume “this will never happen”
+- NEVER assume “this won’t happen”
+- NEVER ignore edge cases in interactions
+- NEVER leave broken intermediate states
 
 ---
 
-## 🧩 Abstractions & Reuse
+## 🤖 Copilot-Specific Behavior
 
-### ALWAYS
-- ALWAYS duplicate code **once** before abstracting
-- ALWAYS justify an abstraction by an actual use case
-- ALWAYS make abstractions easier to use than not using them
+### Prompt Interpretation
+- ALWAYS interpret prompts conservatively
+- ALWAYS align output with the **demo goal**, not general best practices
+- ALWAYS prioritize **clarity for an audience** over technical perfection
 
-### NEVER
-- NEVER create abstractions for hypothetical future use
-- NEVER introduce generic helpers without clear benefit
-- NEVER optimize prematurely
+### Self-Review
+- ALWAYS review your own output before finalizing
+- ALWAYS ask:
+  - Is this easy to explain live?
+  - Is this more complex than necessary?
+  - Can this be understood in 10 seconds?
 
----
-
-## 🧪 Testing & Validation (if applicable)
-
-### ALWAYS
-- ALWAYS make logic testable
-- ALWAYS separate pure logic from side effects
-
-### NEVER
-- NEVER write tests for trivial getters/setters
-- NEVER test implementation details instead of behavior
+- NEVER output the first draft if it can be simplified
+- NEVER add features unless explicitly requested
 
 ---
 
-## 🤖 Copilot-Specific Rules
-
-### Prompt Handling
-- ALWAYS interpret the user prompt conservatively
-- ALWAYS ask for clarification **if requirements are ambiguous**
-- ALWAYS improve vague prompts internally before generating code
-- ALWAYS validate that the generated solution actually matches the prompt
-
-### Self-Approval
-- ALWAYS perform a self-review before responding
-- ALWAYS ask yourself:
-  - Is this the simplest solution?
-  - Is every line necessary?
-  - Can this be misunderstood?
-- NEVER output the first draft if it can be improved
-- NEVER assume the user wants “maximum features”
-
----
-
-## 🚫 Forbidden Patterns
+## 🚫 Explicitly Forbidden in This Repo
 
 Copilot must NEVER introduce:
-- God objects
-- Utility dumping grounds
-- Overly generic helpers
-- Excessive configuration
-- Comment-driven code
-- Clever tricks that reduce readability
-- Magic numbers without context
-- Boolean flags that change behavior implicitly
+- Component hierarchies
+- Generic helpers
+- Reusable abstractions
+- Design systems
+- State management libraries
+- “Production-ready” patterns
+- Overly clever keyboard logic
 
 ---
 
-## ✅ Definition of “Good Code” in This Repository
+## ✅ Definition of “Good Code” for This Demo
 
-Good code is code that:
-- Explains itself
+Good code in this repository is code that:
+- Is easy to explain verbally
+- Looks clean on a projector
 - Has no unnecessary parts
-- Is boring in a good way
-- Does exactly what is needed — nothing more
-- Can be safely modified by someone else
+- Feels “obvious” after reading
+- Makes Copilot look helpful, not magical
 
 If in doubt:
-> Choose clarity.  
-> Choose simplicity.  
-> Choose the solution you would want to maintain in 2 years.
+> Choose the version that is easiest to explain live.
 
 ---
 
-**These rules are intentional, strict, and explicit.  
+**These rules are intentional and strict.  
 Copilot must follow them without exception.**
